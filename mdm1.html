@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sportiva — Online Sports Store (HTML & CSS only)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+ 
+  :root{
+    --bg:#f6f7fb;
+    --dark:#0f1724;
+    --accent:#ff7a00;
+    --muted:#6b7280;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:#1f2937;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow:auto;
+  }
+  a{color:inherit}
+  .wrap{width:min(1180px,94%);margin:0 auto}
+  img{display:block;max-width:100%}
+
+  
+  .topbar{
+    position:fixed;
+    left:0;right:0;top:0;
+    height:70px;
+    background:var(--dark);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    z-index:120;
+    box-shadow:0 8px 28px rgba(3,7,18,0.18);
+  }
+  .topbar .inner{display:flex;align-items:center;width:100%;padding:0 18px}
+  .brand{font-weight:800;font-size:20px;color:var(--accent);margin-right:18px;letter-spacing:0.2px}
+  nav.links{display:flex;gap:12px;align-items:center}
+  nav.links a{
+    color:rgba(203,213,225,0.95);
+    padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;
+  }
+  nav.links a:hover{background:rgba(255,122,0,0.07);color:#fff}
+  .spacer{flex:1}
+  .cart-wrap{display:flex;align-items:center;gap:12px}
+  .cart-btn{
+    background:var(--accent);
+    color:#fff;padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:800;
+  }
+  .cart-count{
+    background:#071423;color:#fff;padding:2px 8px;border-radius:999px;margin-left:6px;font-weight:800;font-size:13px;
+  }
+
+  
+  main{padding-top:110px}
+  section{padding:48px 0;border-bottom:1px solid rgba(226,232,240,0.7)}
+  h1,h2,h3{color:#0f1724}
+  p.lead{color:var(--muted);margin-top:8px}
+
+  
+  .hero{
+    min-height:380px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+    background-image:
+      linear-gradient(180deg, rgba(6,10,16,0.32), rgba(6,10,16,0.12)),
+      url('https://img.freepik.com/free-photo/sports-tools_53876-138077.jpg');
+    background-size:cover;
+    background-position:center;
+    border-radius:12px;
+    margin-bottom:18px;
+  }
+  .hero .card{
+    background:rgba(255,255,255,0.06);
+    padding:26px;border-radius:12px;backdrop-filter: blur(6px);
+  }
+  .hero h1{font-size:42px;margin-bottom:12px}
+  .hero p{font-size:16px;margin-bottom:16px}
+  .btn-cta{
+    background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer;margin:6px;
+  }
+  .btn-ghost{background:#fff;color:var(--dark);padding:12px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer;margin:6px}
+
+  
+  .products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:18px;
+    margin-top:16px;
+  }
+  .product-card{
+    background:var(--card);
+    border-radius:12px;
+    padding:12px;
+    box-shadow: 0 8px 24px rgba(15,23,36,0.06);
+    display:flex;
+    flex-direction:column;
+    min-height:320px;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .product-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(15,23,36,0.08)}
+  .product-card img{height:150px;object-fit:cover;border-radius:8px}
+  .product-card h4{margin-top:10px;font-size:16px}
+  .product-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .price{color:var(--accent);font-weight:800}
+  .add-label{
+    display:inline-block;margin-top:12px;background:var(--dark);color:#fff;padding:10px;border-radius:10px;cursor:pointer;text-align:center;font-weight:800;
+  }
+  .add-label:hover{background:#0b1320}
+
+  
+  .prod-input{display:none}
+
+  
+  .cats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:14px;margin-top:14px;
+  }
+  .cat-card{background:var(--card);padding:12px;border-radius:10px;text-align:center;box-shadow:0 8px 20px rgba(15,23,36,0.04)}
+  .cat-card img{height:80px;object-fit:cover;margin-bottom:8px;border-radius:8px}
+  .cat-card h5{font-size:15px;margin-top:6px}
+
+  
+  .brands-grid{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+  .brand-logo{width:160px;height:70px;background:#fff;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(15,23,36,0.04)}
+  .brand-logo img{max-width:140px;max-height:56px;object-fit:contain;filter:grayscale(20%)}
+
+ 
+  .cart-list{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,36,0.04)}
+  .cart-item{display:flex;gap:12px;align-items:center;padding:10px 6px;border-bottom:1px dashed rgba(226,232,240,0.8)}
+  .cart-item:last-child{border-bottom:none}
+  .cart-item img{width:88px;height:56px;object-fit:cover;border-radius:8px}
+  .cart-item .meta{flex:1}
+  .cart-item h4{font-size:15px}
+  .cart-total{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:12px}
+  .place-label{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:800}
+  .place-label[aria-disabled="true"]{opacity:0.5;cursor:not-allowed}
+
+ 
+  .order-confirm{
+    display:none;
+    background:linear-gradient(180deg,#ecfdf5,#fefce8);
+    border-left:4px solid #34d399;
+    padding:14px;border-radius:8px;margin-top:12px;color:#065f46;
+  }
+  #placeOrder:checked ~ main section#cart .order-confirm{display:block}
+
+  
+  .cart-item{display:none}
+  
+  #prod-1:checked ~ main #cart .cart-item.item-1,
+  #prod-2:checked ~ main #cart .cart-item.item-2,
+  #prod-3:checked ~ main #cart .cart-item.item-3,
+  #prod-4:checked ~ main #cart .cart-item.item-4,
+  #prod-5:checked ~ main #cart .cart-item.item-5,
+  #prod-6:checked ~ main #cart .cart-item.item-6,
+  #prod-7:checked ~ main #cart .cart-item.item-7,
+  #prod-8:checked ~ main #cart .cart-item.item-8,
+  #prod-9:checked ~ main #cart .cart-item.item-9,
+  #prod-10:checked ~ main #cart .cart-item.item-10,
+  #prod-11:checked ~ main #cart .cart-item.item-11,
+  #prod-12:checked ~ main #cart .cart-item.item-12,
+  #prod-13:checked ~ main #cart .cart-item.item-13,
+  #prod-14:checked ~ main #cart .cart-item.item-14,
+  #prod-15:checked ~ main #cart .cart-item.item-15,
+  #prod-16:checked ~ main #cart .cart-item.item-16,
+  #prod-17:checked ~ main #cart .cart-item.item-17,
+  #prod-18:checked ~ main #cart .cart-item.item-18,
+  #prod-19:checked ~ main #cart .cart-item.item-19,
+  #prod-20:checked ~ main #cart .cart-item.item-20 {
+    display:flex;
+  }
+
+  #prod-1:checked ~ .topbar .cart-count,
+  #prod-2:checked ~ .topbar .cart-count,
+  #prod-3:checked ~ .topbar .cart-count,
+  #prod-4:checked ~ .topbar .cart-count,
+  #prod-5:checked ~ .topbar .cart-count,
+  #prod-6:checked ~ .topbar .cart-count,
+  #prod-7:checked ~ .topbar .cart-count,
+  #prod-8:checked ~ .topbar .cart-count,
+  #prod-9:checked ~ .topbar .cart-count,
+  #prod-10:checked ~ .topbar .cart-count,
+  #prod-11:checked ~ .topbar .cart-count,
+  #prod-12:checked ~ .topbar .cart-count,
+  #prod-13:checked ~ .topbar .cart-count,
+  #prod-14:checked ~ .topbar .cart-count,
+  #prod-15:checked ~ .topbar .cart-count,
+  #prod-16:checked ~ .topbar .cart-count,
+  #prod-17:checked ~ .topbar .cart-count,
+  #prod-18:checked ~ .topbar .cart-count,
+  #prod-19:checked ~ .topbar .cart-count,
+  #prod-20:checked ~ .topbar .cart-count {
+    display:inline-block;
+  }
+
+  .cart-count{display:none}
+
+ 
+  #loginToggle{display:none}
+  #loginToggle:not(:checked) ~ #loginOverlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(2,6,23,0.86), rgba(3,7,30,0.9));z-index:200}
+  #loginToggle:checked ~ #loginOverlay{display:none}
+  .login-panel{width:420px;background:#0b1220;padding:28px;border-radius:14px;color:#fff;box-shadow:0 30px 80px rgba(3,6,20,0.6)}
+  .login-panel h2{font-size:22px;margin-bottom:10px;color:#ffb58a}
+  .login-panel p{color:#cbd5e1;margin-bottom:18px}
+  .login-panel input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;background:rgba(255,255,255,0.02);color:#fff}
+
+  .login-actions{display:flex;gap:10px;margin-top:8px}
+  .login-actions label{flex:1;display:inline-block;text-align:center;padding:10px;background:var(--accent);color:#fff;border-radius:8px;cursor:pointer;font-weight:800}
+  .login-actions .demo{background:#142032}
+
+  
+  @media (max-width:900px){
+    .hero h1{font-size:28px}
+    .product-card{min-height:320px}
+    .brand-logo{width:120px;height:58px}
+  }
+  @media (max-width:560px){
+    .products-grid{grid-template-columns:repeat(2,1fr)}
+    .cats-grid{grid-template-columns:repeat(2,1fr)}
+    .brand-logo{width:110px;height:56px}
+  }
+</style>
+</head>
+<body>
+
+  <input type="checkbox" id="loginToggle" checked />
+  <input type="checkbox" id="placeOrder" class="prod-input" />
+
+  <input type="checkbox" id="prod-1" class="prod-input" />
+  <input type="checkbox" id="prod-2" class="prod-input" />
+  <input type="checkbox" id="prod-3" class="prod-input" />
+  <input type="checkbox" id="prod-4" class="prod-input" />
+  <input type="checkbox" id="prod-5" class="prod-input" />
+  <input type="checkbox" id="prod-6" class="prod-input" />
+  <input type="checkbox" id="prod-7" class="prod-input" />
+  <input type="checkbox" id="prod-8" class="prod-input" />
+  <input type="checkbox" id="prod-9" class="prod-input" />
+  <input type="checkbox" id="prod-10" class="prod-input" />
+  <input type="checkbox" id="prod-11" class="prod-input" />
+  <input type="checkbox" id="prod-12" class="prod-input" />
+  <input type="checkbox" id="prod-13" class="prod-input" />
+  <input type="checkbox" id="prod-14" class="prod-input" />
+  <input type="checkbox" id="prod-15" class="prod-input" />
+  <input type="checkbox" id="prod-16" class="prod-input" />
+  <input type="checkbox" id="prod-17" class="prod-input" />
+  <input type="checkbox" id="prod-18" class="prod-input" />
+  <input type="checkbox" id="prod-19" class="prod-input" />
+  <input type="checkbox" id="prod-20" class="prod-input" />
+
+ 
+  <header class="topbar">
+    <div class="inner wrap">
+      <div style="display:flex;align-items:center">
+        <div class="brand">Sportiva</div>
+        <nav class="links" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#products">Products</a>
+          <a href="#categories">Categories</a>
+          <a href="#brands">Partners</a>
+          <a href="#cart">Cart</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="spacer"></div>
+      <div class="cart-wrap">
+        <label for="cart-anchor" class="cart-btn" onclick="location.href='#cart'">Cart
+          <span class="cart-count">1+</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  
+  <div id="loginOverlay" role="dialog" aria-modal="true">
+    <div class="login-panel">
+      <h2>Welcome to Sportiva</h2>
+      <p>Sign in to continue shopping premium sports gear — demo login (no backend)</p>
+      <div style="display:flex;flex-direction:column">
+        <input placeholder="Username" />
+        <input placeholder="Password" type="password" />
+      </div>
+      <div class="login-actions">
+        <label for="loginToggle">Sign In</label>
+        <label for="loginToggle" class="demo">Demo</label>
+      </div>
+      <p style="color:rgba(203,213,225,0.9);font-size:13px;margin-top:10px">This is a static demo. No data leaves your browser.</p>
+    </div>
+  </div>
+
+  <main id="siteMain">
+
+ 
+    <section id="home">
+      <div class="wrap">
+        <div class="hero" role="img" aria-label="Sports banner">
+          <div class="card">
+            <h1>Gear Up For Greatness</h1>
+            <p class="lead"><b>Premium sports gear and accessories — handpicked for athletes and enthusiasts.</b></p>
+            <div style="display:flex;justify-content:center;flex-wrap:wrap;margin-top:10px">
+              <a href="#products" class="btn-cta">Shop Products</a>
+              <a href="#categories" class="btn-ghost">Browse Categories</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px">
+          <h3>Why Sportiva?</h3>
+          <p class="lead">Because it is a one-stop platform for sports gear shopping that offers:
+
+Wide Product Range – 20+ categories and 30+ sports items for every need.
+
+Trusted Brands – Partnerships with leading sports brands like Nike, Adidas, Puma, Yonex, and more.
+
+Easy Shopping Experience – Simple navigation, well-organized categories, and a user-friendly layout.
+
+Convenience – All products available in one place without visiting multiple stores.
+
+Affordable Choices – Competitive pricing with options for every budget.
+
+Order & Cart System – Customers can add products to their cart and place orders seamlessly.
+
+Accessibility – Can be accessed anytime, anywhere, making sports shopping quick and reliable.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="products">
+      <div class="wrap">
+        <h2>Products</h2>
+        <p class="lead">Click <strong>Add to Cart</strong> (CSS) to include items in the Cart. This behavior uses checkboxes and labels — no JavaScript.</p>
+
+        <div class="products-grid" aria-live="polite">
+
+         
+          <div class="product-card">
+            <label for="prod-1" style="cursor:pointer">
+              <img src="https://tse2.mm.bing.net/th/id/OIP.DrSGiPewwHNp1hB-HfQw8gHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Cricket Bat">
+              <h4>Cricket Bat - Classic</h4>
+              <div class="product-meta">
+                <div class="price">₹2,999</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">High-quality English willow style bat for all levels.</p>
+            </label>
+            <label for="prod-1" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+        
+          <div class="product-card">
+            <label for="prod-2" style="cursor:pointer">
+              <img src="https://wallpapercave.com/wp/wp8255803.jpg" alt="Football">
+              <h4> Football</h4>
+              <div class="product-meta">
+                <div class="price">₹1,999</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Durable textured surface for better ball control.</p>
+            </label>
+            <label for="prod-2" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          <div class="product-card">
+            <label for="prod-3" style="cursor:pointer">
+              <img src="https://wallpapercave.com/wp/wp9095028.jpg" alt="Tennis Racket">
+              <h4>Tennis Racket</h4>
+              <div class="product-meta">
+                <div class="price">₹1,899</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Lightweight frame with excellent control.</p>
+            </label>
+            <label for="prod-3" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          <div class="product-card">
+            <label for="prod-4" style="cursor:pointer">
+              <img src="https://static.vecteezy.com/system/resources/thumbnails/028/124/014/small_2x/close-up-view-of-glowing-basketball-ball-on-wet-floor-and-3d-court-generative-ai-photo.jpg" alt="Basketball">
+              <h4>Basketball</h4>
+              <div class="product-meta">
+                <div class="price">₹999</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Good bounce, great grip for indoor/outdoor play.</p>
+            </label>
+            <label for="prod-4" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+      
+          <div class="product-card">
+            <label for="prod-5" style="cursor:pointer">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Running Shoes">
+              <h4>All-Weather Running Shoes</h4>
+              <div class="product-meta">
+                <div class="price">₹3,499</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Cushioned midsole for long distance comfort.</p>
+            </label>
+            <label for="prod-5" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          <div class="product-card">
+            <label for="prod-6" style="cursor:pointer">
+              <img src="https://www.klika.com.au/media/catalog/product/cache/620/90/8/2/821123_1.jpg" alt="Kettlebell">
+              <h4>Gym Kettlebell 16kg</h4>
+              <div class="product-meta">
+                <div class="price">₹2,199</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Durable cast-iron with flat base for stability.</p>
+            </label>
+            <label for="prod-6" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+         
+          <div class="product-card">
+            <label for="prod-7" style="cursor:pointer">
+              <img src="https://tse3.mm.bing.net/th/id/OIP.UaJUD0Fcio_vIfpZy8cFEAHaLI?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Yoga Mat">
+              <h4>Yoga Mat Pro</h4>
+              <div class="product-meta">
+                <div class="price">₹799</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Non-slip surface, great cushion and grip.</p>
+            </label>
+            <label for="prod-7" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+        
+          <div class="product-card">
+            <label for="prod-8" style="cursor:pointer">
+              <img src="https://tse1.mm.bing.net/th/id/OIP.TSldDAdv8w5y3yOtnefF6gHaFm?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Cycling Helmet">
+              <h4>Cycling Helmet</h4>
+              <div class="product-meta">
+                <div class="price">₹1,499</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Lightweight, aerodynamic, CE-certified.</p>
+            </label>
+            <label for="prod-8" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          
+          <div class="product-card">
+            <label for="prod-9" style="cursor:pointer">
+              <img src="https://m.media-amazon.com/images/I/718l9kr0YYL._AC_SL1500_.jpg" alt="Backpack">
+              <h4>Trekking Backpack 40L</h4>
+              <div class="product-meta">
+                <div class="price">₹2,999</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Spacious compartments, water-resistant fabric.</p>
+            </label>
+            <label for="prod-9" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          
+          <div class="product-card">
+            <label for="prod-10" style="cursor:pointer">
+              <img src="https://tse1.mm.bing.net/th/id/OIP.9svti6_inI2zx9HvzztxfQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Table Tennis">
+              <h4>Table Tennis Set</h4>
+              <div class="product-meta">
+                <div class="price">₹699</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Includes paddles and 3 balls.</p>
+            </label>
+            <label for="prod-10" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          
+          <div class="product-card">
+            <label for="prod-11" style="cursor:pointer">
+              <img src="https://tse2.mm.bing.net/th/id/OIP.LLoWoAaGtHO7CS3_ZGRINAAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Badminton Racket">
+              <h4>Badminton Racket - Strike</h4>
+              <div class="product-meta">
+                <div class="price">₹1,299</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Balanced frame for power and control.</p>
+            </label>
+            <label for="prod-11" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+         
+          <div class="product-card">
+            <label for="prod-12" style="cursor:pointer">
+              <img src="https://tse1.mm.bing.net/th/id/OIP.-OI7RJfbF0A6poiEOSZVwAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Golf Putter">
+              <h4>Golf Putter Set</h4>
+              <div class="product-meta">
+                <div class="price">₹4,599</div>
+                <div style="color:var(--muted)">Limited</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Precision putter with soft grip.</p>
+            </label>
+            <label for="prod-12" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          
+          <div class="product-card">
+            <label for="prod-13" style="cursor:pointer">
+              <img src="https://tse3.mm.bing.net/th/id/OIP.88Ih2qWfBQExyqhnMBN1yQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Boxing Gloves">
+              <h4>Boxing Gloves Pair</h4>
+              <div class="product-meta">
+                <div class="price">₹999</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Full padding for safety and impact resistance.</p>
+            </label>
+            <label for="prod-13" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+         
+          <div class="product-card">
+            <label for="prod-14" style="cursor:pointer">
+              <img src="https://tse2.mm.bing.net/th/id/OIP.ZVj2Eog_ZLFhp9IDC5b0XwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Resistance Bands">
+              <h4>Resistance Bands Kit</h4>
+              <div class="product-meta">
+                <div class="price">₹499</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Multiple resistances — ideal for home workouts.</p>
+            </label>
+            <label for="prod-14" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+         
+          <div class="product-card">
+            <label for="prod-15" style="cursor:pointer">
+              <img src="https://tse3.mm.bing.net/th/id/OIP.mhn66oQ4yiDEjWnEd9ZqEwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Jump Rope">
+              <h4>Weighted Jump Rope</h4>
+              <div class="product-meta">
+                <div class="price">₹399</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Smooth bearings and weighted handles.</p>
+            </label>
+            <label for="prod-15" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          
+          <div class="product-card">
+            <label for="prod-16" style="cursor:pointer">
+              <img src="https://tse3.mm.bing.net/th/id/OIP.Cb07SFdieq60cU0yYd0HvgHaFP?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Cricket Net">
+              <h4>Indoor Cricket Net Set</h4>
+              <div class="product-meta">
+                <div class="price">₹2,599</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Quick setup net for backyard practice.</p>
+            </label>
+            <label for="prod-16" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          <div class="product-card">
+            <label for="prod-17" style="cursor:pointer">
+              <img src="https://microless.com/cdn/products/998e475014c633718fd4a05f683a4b29-hi.jpg" alt="Water Bottle">
+              <h4>Sports Water Bottle 1L</h4>
+              <div class="product-meta">
+                <div class="price">₹249</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">BPA-free with wide mouth for easy cleaning.</p>
+            </label>
+            <label for="prod-17" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+         
+          <div class="product-card">
+            <label for="prod-18" style="cursor:pointer">
+              <img src="https://i5.walmartimages.com/seo/PowerLix-Calf-Compression-Sleeve-Pair-Supreme-Shin-Splint-Sleeves-Men-Women-Perfect-Your-Calves-Running-Ultimate-Support-Leg-Pain-Relief-Recovery-20-_ae7df6e1-aa55-47f5-87e1-9d2b4d4a199d.ac7137dd9bece9b0e7557afe6afa3011.jpeg" alt="Compression Sleeve">
+              <h4>Compression Sleeve (Pair)</h4>
+              <div class="product-meta">
+                <div class="price">₹599</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Breathable fabric for joint support.</p>
+            </label>
+            <label for="prod-18" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+          <div class="product-card">
+            <label for="prod-19" style="cursor:pointer">
+              <img src="https://abclive1.s3.amazonaws.com/d84d5518-4488-4411-b2ce-17af8c640224/productimage/SMARTBAND___4___XL.jpg" alt="Fitness Band">
+              <h4>Smart Fitness Band</h4>
+              <div class="product-meta">
+                <div class="price">₹2,199</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Tracks steps, heart rate, and sleep patterns.</p>
+            </label>
+            <label for="prod-19" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+        
+          <div class="product-card">
+            <label for="prod-20" style="cursor:pointer">
+              <img src="https://tse1.mm.bing.net/th/id/OIP.dd10cYI73UiU4kGObPRp9wHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Marker Cones">
+              <h4>Field Marker Cones (10 pcs)</h4>
+              <div class="product-meta">
+                <div class="price">₹349</div>
+                <div style="color:var(--muted)">In stock</div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-top:8px">Bright cones for drills and training zones.</p>
+            </label>
+            <label for="prod-20" class="add-label" title="Add to cart">Add to Cart</label>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="wrap">
+        <h2>Categories</h2>
+        <p class="lead">Shop by sport or equipment type.</p>
+        <div class="cats-grid" style="margin-top:12px">
+          <div class="cat-card"><img src="https://www.liveabout.com/thmb/hqNbf8KtYeQx0FqnHsvLaR8iupo=/5486x3110/filters:fill(auto,1)/cricket-bat--ball-and-wickets-in-cricket-ground--636479872-5b20323aeb97de0036a0bae2.jpg" alt="Cricket"><h5>Cricket</h5></div>
+          <div class="cat-card"><img src="https://tse1.mm.bing.net/th/id/OIP.J6biGVVwvFxtGztUncZmqgHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Football"><h5>Football</h5></div>
+          <div class="cat-card"><img src="https://static.vecteezy.com/system/resources/previews/003/491/993/non_2x/three-tennis-balls-and-racket-on-hard-court-under-sunlight-free-photo.jpg" alt="Tennis"><h5>Tennis</h5></div>
+          <div class="cat-card"><img src="https://hdqwalls.com/wallpapers/basketball-hd.jpg" alt="Basketball"><h5>Basketball</h5></div>
+          <div class="cat-card"><img src="https://images.pexels.com/photos/235922/pexels-photo-235922.jpeg?cs=srgb&dl=pexels-pixabay-235922.jpg&fm=jpg" alt="Running"><h5>Running</h5></div>
+          <div class="cat-card"><img src="https://cdn.create.vista.com/api/media/small/153032898/stock-photo-sporty-people-exercising-in-gym" alt="Fitness"><h5>Fitness</h5></div>
+          <div class="cat-card"><img src="https://th.bing.com/th/id/R.5a57f57dd9d3b1cfee36a0374d2668d8?rik=IWvuWsUI%2bOIFhg&riu=http%3a%2f%2fgetwallpapers.com%2fwallpaper%2ffull%2fb%2f5%2f7%2f1442862-full-size-cycling-desktop-wallpaper-1920x1247-picture.jpg&ehk=d7uAUT0o1tWqjDJ7HWRT5%2fCS%2bqdpY50lzaEIF85UgNA%3d&risl=&pid=ImgRaw&r=0" alt="Cycling"><h5>Cycling</h5></div>
+          <div class="cat-card"><img src="https://creazilla-store.fra1.digitaloceanspaces.com/cliparts/14554/rugby-ball-sports-clipart-md.png" alt="Rugby"><h5>Outdoor</h5></div>
+          <div class="cat-card"><img src="https://static.vecteezy.com/system/resources/previews/026/161/690/non_2x/badminton-equipments-rackets-and-white-cream-shuttlecocks-on-sand-floor-of-outdoor-badminton-court-selective-focus-concept-for-outdoor-activity-and-outdoor-sports-for-health-free-photo.jpg" alt="Badminton"><h5>Badminton</h5></div>
+          <div class="cat-card"><img src="https://th.bing.com/th/id/R.9bf1d1af69977c9265ac94dad1fc5bd3?rik=FVYi5I5QOUxKyg&riu=http%3a%2f%2ffptm.org.py%2fwp-content%2fuploads%2f2016%2f02%2ftable-tennis.png&ehk=kohpB52hfMrySQhSOgX1gYWCx1nbFVd94fup08SvANM%3d&risl=&pid=ImgRaw&r=0" alt="TT"><h5>Table Tennis</h5></div>
+          <div class="cat-card"><img src="https://wallpapercave.com/wp/wp6841590.jpg" alt="Yoga"><h5>Yoga</h5></div>
+          <div class="cat-card"><img src="https://tse2.mm.bing.net/th/id/OIP.P4v38X9SqxyDEUhWJEjjCgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Golf"><h5>Golf</h5></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="brands">
+      <div class="wrap">
+        <h2>Brand Partners</h2>
+        <p class="lead">We collaborate with leading sports brands and manufacturers.</p>
+        <div class="brands-grid" style="margin-top:12px">
+          <div class="brand-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike"></div>
+          <div class="brand-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas"></div>
+          <div class="brand-logo"><img src="https://th.bing.com/th/id/R.02a567534abe38ab3b64fea053bfa949?rik=CTz3dJ7s3BsK7Q&riu=http%3a%2f%2fassets.designhill.com%2fdesign-blog%2fwp-content%2fuploads%2f2023%2f07%2fColor-1.png&ehk=4oak4xdPKURfVqwj3zXq1OZH6jtIs2bUo1pNXJaV5Rs%3d&risl=&pid=ImgRaw&r=0" alt="Puma"></div>
+          <div class="brand-logo"><img src="https://thumbs.dreamstime.com/z/vector-logos-collection-most-famous-fashion-brands-world-format-available-illustrator-ai-reebok-logo-132089765.jpg" alt="Reebok"></div>
+          <div class="brand-logo"><img src="https://wallpaperaccess.com/full/4094734.jpg" alt="Under Armour"></div>
+          <div class="brand-logo"><img src="https://www.yonex.com/us/media/wysiwyg/news/Yonex-News-Holder-Image_1.PNG" alt="Yonex"></div>
+          <div class="brand-logo"><img src="https://fabrikbrands.com/wp-content/uploads/Wilson-Logo-History-1-1146x764.png" alt="Wilson"></div>
+          <div class="brand-logo"><img src="https://logos-world.net/wp-content/uploads/2020/03/Asics-Logo-2003-present.jpg" alt="Asics"></div>
+          <div class="brand-logo"><img src="https://logos-world.net/wp-content/uploads/2020/09/New-Balance-Logo-2006-2008.png" alt="New Balance"></div>
+          <div class="brand-logo"><img src="https://www.designyourway.net/blog/wp-content/uploads/2023/09/Skechers-Emblem-1-768x287.jpg" alt="Skechers"></div>
+          <div class="brand-logo"><img src="https://tse4.mm.bing.net/th/id/OIP.X2SF79HSow_oDPiwh8_hUQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Decathlon"></div>
+          <div class="brand-logo"><img src="https://logodix.com/logo/2139956.png" alt="Head"></div>
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="cart">
+      <div class="wrap">
+        <h2>Your Cart</h2>
+        <div class="cart-list" style="margin-top:12px">
+          <div class="cart-empty" style="padding:18px;color:var(--muted)">
+            Select products on the Products page to see them listed here.
+          </div>
+
+          
+          <div class="cart-item item-1" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Cricket Bat">
+            <div class="meta">
+              <h4>Pro Cricket Bat - Classic</h4>
+              <p style="color:var(--muted)">Price: ₹1,599 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-2" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1505842465776-3d3b7d2b0e1a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Football">
+            <div class="meta">
+              <h4>High Grip Football</h4>
+              <p style="color:var(--muted)">Price: ₹1,299 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+         
+          <div class="cart-item item-3" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1526403224740-1f6f7a2b99b9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Tennis Racket">
+            <div class="meta">
+              <h4>Competition Tennis Racket</h4>
+              <p style="color:var(--muted)">Price: ₹1,899 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-4" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Basketball">
+            <div class="meta">
+              <h4>Premium Basketball</h4>
+              <p style="color:var(--muted)">Price: ₹999 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+        
+          <div class="cart-item item-5" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Running Shoes">
+            <div class="meta">
+              <h4>All-Weather Running Shoes</h4>
+              <p style="color:var(--muted)">Price: ₹3,499 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+         
+          <div class="cart-item item-6" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1546484959-f43b8f8f7b0a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Kettlebell">
+            <div class="meta">
+              <h4>Gym Kettlebell 16kg</h4>
+              <p style="color:var(--muted)">Price: ₹2,199 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+         
+          <div class="cart-item item-7" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001d9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Yoga Mat">
+            <div class="meta">
+              <h4>Yoga Mat Pro</h4>
+              <p style="color:var(--muted)">Price: ₹799 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-8" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1520975918597-9a2b2f3d1b4d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Helmet">
+            <div class="meta">
+              <h4>Cycling Helmet</h4>
+              <p style="color:var(--muted)">Price: ₹1,499 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-9" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Backpack">
+            <div class="meta">
+              <h4>Trekking Backpack 40L</h4>
+              <p style="color:var(--muted)">Price: ₹2,999 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+         
+          <div class="cart-item item-10" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1537020818804-9c8b2f6b2d19?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Table Tennis">
+            <div class="meta">
+              <h4>Table Tennis Set</h4>
+              <p style="color:var(--muted)">Price: ₹699 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-11" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Badminton Racket">
+            <div class="meta">
+              <h4>Badminton Racket - Strike</h4>
+              <p style="color:var(--muted)">Price: ₹1,299 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+         
+          <div class="cart-item item-12" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Golf">
+            <div class="meta">
+              <h4>Golf Putter Set</h4>
+              <p style="color:var(--muted)">Price: ₹4,599 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-13" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Boxing Gloves">
+            <div class="meta">
+              <h4>Boxing Gloves Pair</h4>
+              <p style="color:var(--muted)">Price: ₹999 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-14" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Resistance Bands">
+            <div class="meta">
+              <h4>Resistance Bands Kit</h4>
+              <p style="color:var(--muted)">Price: ₹499 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+         
+          <div class="cart-item item-15" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8f6f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Jump Rope">
+            <div class="meta">
+              <h4>Weighted Jump Rope</h4>
+              <p style="color:var(--muted)">Price: ₹399 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+         
+          <div class="cart-item item-16" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1535914254981-b5012eebbd15?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Indoor Net">
+            <div class="meta">
+              <h4>Indoor Cricket Net Set</h4>
+              <p style="color:var(--muted)">Price: ₹2,599 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-17" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Water Bottle">
+            <div class="meta">
+              <h4>Sports Water Bottle 1L</h4>
+              <p style="color:var(--muted)">Price: ₹249 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-18" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8f6f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Sleeve">
+            <div class="meta">
+              <h4>Compression Sleeve (Pair)</h4>
+              <p style="color:var(--muted)">Price: ₹599 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-19" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Fitness Band">
+            <div class="meta">
+              <h4>Smart Fitness Band</h4>
+              <p style="color:var(--muted)">Price: ₹2,199 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          
+          <div class="cart-item item-20" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1526403224740-1f6f7a2b99b9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Cones">
+            <div class="meta">
+              <h4>Field Marker Cones (10 pcs)</h4>
+              <p style="color:var(--muted)">Price: ₹349 &nbsp; • &nbsp; Qty: 1</p>
+            </div>
+          </div>
+
+          <div class="cart-total">
+            <div style="color:var(--muted);font-weight:700">Total (client-side)</div>
+            <label for="placeOrder" class="place-label" aria-disabled="false">Place Order</label>
+          </div>
+
+          <div class="order-confirm">
+            <strong>Order placed (demo)</strong>
+            <p style="margin-top:6px;color:#065f46">Thank you! Your Order has been confirmed . In a real app the order would be submitted to the server and confirmation emailed to <strong>sportiva7@gmail.com</strong>.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact Us</h2>
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+          <div style="background:var(--card);padding:18px;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,36,0.04)">
+            <h3>Sportiva</h3>
+            <p class="lead" style="margin-top:8px">We're here to help — for partnership inquiries, bulk orders, or feedback write to us.</p>
+            <p style="margin-top:12px"><strong>Email:</strong> <a href="mailto:sportiva7@gmail.com">sportiva7@gmail.com</a><br><strong>Address:</strong> Demo Office, Web Lane, Online City</p>
+            <p style="margin-top:12px"><strong>Customer Support</strong><br style="margin-bottom:6px"><span style="color:var(--muted)">Mon — Fri, 10:00 — 18:00 IST</span></p>
+          </div>
+
+          <div style="background:var(--card);padding:18px;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,36,0.04)">
+            <form onsubmit="return false">
+              <label style="font-weight:700">Your Name</label>
+              <input type="text" placeholder="Full name" style="margin-top:8px;padding:10px;border-radius:8px;border:1px solid #e6e9ef;width:100%">
+              <label style="font-weight:700;margin-top:12px;display:block">Your Email</label>
+              <input type="email" placeholder="sportiva7@gmail.com" style="margin-top:8px;padding:10px;border-radius:8px;border:1px solid #e6e9ef;width:100%">
+              <label style="font-weight:700;margin-top:12px;display:block">Message</label>
+              <textarea placeholder="Write your review..." rows="5" style="margin-top:8px;padding:10px;border-radius:8px;border:1px solid #e6e9ef;width:100%"></textarea>
+              <div style="margin-top:12px;display:flex;gap:8px">
+                <button class="btn-cta" style="flex:1">Send Message</button>
+                <a href="#home" class="btn-ghost" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:8px">Back</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="padding:28px 0;text-align:center;color:var(--muted)">
+      <div class="wrap">© 2025 Sportiva...</div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
